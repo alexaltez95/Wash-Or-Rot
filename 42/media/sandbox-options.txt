@@ -1,0 +1,12 @@
+VERSION = 1,
+
+option SurvivingTheStorm.ThunderSoundRadius
+{
+	type = integer,
+	min = 100,
+	max = 1000,
+	default = 500,
+
+	page = SurvivingTheStorm,
+	translation = SurvivingTheStorm_ThunderSoundRadius,
+}

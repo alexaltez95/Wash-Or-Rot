@@ -1,0 +1,5 @@
+Sandbox_ES = {
+	Sandbox_SurvivingTheStorm = "Surviving The Storm",
+	
+	Sandbox_SurvivingTheStorm_ThunderSoundRadius = "Radio del sonido generado por la tormenta",
+}
