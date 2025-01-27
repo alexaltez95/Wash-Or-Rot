@@ -1,12 +1,32 @@
 VERSION = 1,
 
-option SurvivingTheStorm.ThunderSoundRadius
+option KeepYourselfClean.EnableDirtinessMechanic
 {
-	type = integer,
-	min = 100,
-	max = 1000,
-	default = 500,
+	type = boolean,
+	default = true,
 
-	page = SurvivingTheStorm,
-	translation = SurvivingTheStorm_ThunderSoundRadius,
+	page = KeepYourselfClean,
+	translation = KeepYourselfClean_EnableDirtinessMechanic,
+}
+
+option KeepYourselfClean.MinimumClothingDirtinessRequired
+{
+	type = double,
+	min = 10,
+	max = 50,
+	default = 25,
+
+	page = KeepYourselfClean,
+	translation = KeepYourselfClean_MinimumClothingDirtinessRequired,
+}
+
+option KeepYourselfClean.ClothingDirtinessPercentageToTransfer
+{
+	type = double,
+	min = 5,
+	max = 30,
+	default = 10,
+
+	page = KeepYourselfClean,
+	translation = KeepYourselfClean_ClothingDirtinessPercentageToTransfer,
 }

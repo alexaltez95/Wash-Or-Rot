@@ -3,22 +3,39 @@ function KYCincreaseBodyDirtinessByClothingDirtiness(player)
     
     -- Get the player's worn items
     local wornItems = player:getWornItems()
-    local totalClothingDirtiness = 0
-
-    -- Calculate the total dirtiness from all worn clothing
-    for i = 0, wornItems:size() - 1 do
-        local item = wornItems:get(i):getItem()
-        if item:IsClothing() then
-            print("The Item " .. item:getName() .. " has " .. item:getDirtyness() .. " of dirtiness")
-            totalClothingDirtiness = totalClothingDirtiness + item:getDirtyness() / 100
-        end
-    end
-
     -- Get the player's body parts
     local visual = player:getHumanVisual()
     local bodyPartCount = BloodBodyPartType.MAX:index()
-    print("bodyPartCount: " .. bodyPartCount)
-    local dirtinessPerBodyPart = (totalClothingDirtiness * 0.1) / bodyPartCount -- 10% of total clothing dirtiness
+
+    -- Dirtiness Sandbox
+    local minimumClothingDirtinessRequired = SandboxVars.KeepYourselfClean.MinimumClothingDirtinessRequired
+    print("minimumClothingDirtinessRequired: " .. minimumClothingDirtinessRequired)
+    local percentage = SandboxVars.KeepYourselfClean.ClothingDirtinessPercentageToTransfer / 100
+    print("percentage: " .. percentage)
+
+    -- Calculate the total dirtiness from all worn clothing
+    local totalClothingDirtiness = 0
+
+    for i = 0, wornItems:size() - 1 do
+        local item = wornItems:get(i):getItem()
+        if item:IsClothing() then
+            local itemDirtiness = item:getDirtyness()
+            print("itemDirtiness: " .. itemDirtiness)
+            print("The Item " .. item:getName() .. " has " .. itemDirtiness .. " of dirtiness")
+            if itemDirtiness > minimumClothingDirtinessRequired then
+                totalClothingDirtiness = totalClothingDirtiness + item:getDirtyness() / 100
+
+                -- Decrease the dirtiness of the item by the percentage used for transfer
+                local percentageAux = 1 - percentage
+                item:setDirtyness(itemDirtiness * percentageAux)
+                if item:getDirtyness() < minimumClothingDirtinessRequired then
+                    item:setDirtyness(minimumClothingDirtinessRequired)
+                end
+            end
+        end
+    end
+
+    local dirtinessPerBodyPart = (totalClothingDirtiness * percentage) / bodyPartCount
     print("dirtinessPerBodyPart: " .. dirtinessPerBodyPart)
 
     -- Apply the dirtiness to each body part
@@ -27,43 +44,5 @@ function KYCincreaseBodyDirtinessByClothingDirtiness(player)
         local currentDirtiness = visual:getDirt(bloodBodyPartType)
         visual:setDirt(bloodBodyPartType, math.min(currentDirtiness + dirtinessPerBodyPart, 1))
         print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getDirt(bloodBodyPartType) .. " of dirtiness")
-        player:resetModelNextFrame()
     end
-
-    --[[ local visual = player:getHumanVisual()
-    local playerBodyDamage = player:getBodyDamage()
-    local bodyPartAmount = 0
-    for i = 0, BloodBodyPartType.MAX:index()-1 do
-        bodyPartAmount = bodyPartAmount + 1
-        local bloodBodyPartType = BloodBodyPartType.FromIndex(i)
-        print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getDirt(bloodBodyPartType) .. " of dirtiness")
-        print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getBlood(bloodBodyPartType) .. " of blood")
-        local bodyPartDirtiness = visual:getDirt(bloodBodyPartType)
-        if bodyPartDirtiness > 0 then
-            
-        end
-    end
-    print("bodyPartAmount: " .. bodyPartAmount) ]]
 end
-
-function KYCincreaseBodyBloodinessByClothingBloodiness(player)
-    --print("Logger: running STSincreaseBodyWetnessByItemWetness function");
-        local wornItems = player:getWornItems();
-        local dirtinessByClothes = 0;
-        for i = 0, wornItems:size() - 1 do
-            local item = wornItems:get(i):getItem();
-            if item:IsClothing() then
-                print("The Item " .. item:getName() .. " has " .. item:getBloodlevel() .. " of bloodLevel");
-                --wetnessByClothes = wetnessByClothes + item:getWetness();
-            end
-        end
-end
-
---[[ function STSincreaseWetness(player, wetness)
-    --print("Logger: running STSincreaseWetness function");
-    local currentWetness = player:getBodyDamage():getWetness();
-    player:getBodyDamage():setWetness(currentWetness + wetness);
-    if player:getBodyDamage():getWetness() > 100 then
-        player:getBodyDamage():setWetness(100);
-    end
-end ]]

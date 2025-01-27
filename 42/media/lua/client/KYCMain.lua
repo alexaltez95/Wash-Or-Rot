@@ -1,29 +1,19 @@
---[[ function STSEveryOneMinuteMain()
-    for playerIndex = 0, getNumActivePlayers()-1 do
-        local player = getSpecificPlayer(playerIndex);
-        STSincreaseClothingWetnessUnderRain(player);
-        STSincreaseClothingWetnessUnderSnow(player)
-    end
-
+function KYChandleDirtAndBloodIncrease(player)
+    --print("Logger: running KYChandleDirtAndBloodIncrease function");
+    KYCincreaseBodyDirtinessByClothingDirtiness(player)
+    --KYCincreaseBodyBloodinessByClothingBloodiness(player)
+    player:resetModelNextFrame()
 end
-
-Events.EveryOneMinute.Add(STSEveryOneMinuteMain); ]]
-
---[[ function KYCEveryTenMinutesMain()
-
-    for playerIndex = 0, getNumActivePlayers()-1 do
-        local player = getSpecificPlayer(playerIndex);
-        KYCincreaseBodyDirtinessByItemDirtiness(player);
-    end
-end
-
-Events.EveryTenMinutes.Add(KYCEveryTenMinutesMain); ]]
 
 function KYCEveryOneMinuteMain()
 
     for playerIndex = 0, getNumActivePlayers()-1 do
-        local player = getSpecificPlayer(playerIndex);
-        KYCincreaseBodyDirtinessByClothingDirtiness(player);
+        local player = getSpecificPlayer(playerIndex)
+
+        local dirtinessMechanic = SandboxVars.KeepYourselfClean.EnableDirtinessMechanic
+        if dirtinessMechanic then
+            KYChandleDirtAndBloodIncrease(player)
+        end
     end
 end
 
