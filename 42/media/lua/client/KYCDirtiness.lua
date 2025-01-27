@@ -18,7 +18,7 @@ function KYCincreaseBodyDirtinessByClothingDirtiness(player)
     local visual = player:getHumanVisual()
     local bodyPartCount = BloodBodyPartType.MAX:index()
     print("bodyPartCount: " .. bodyPartCount)
-    local dirtinessPerBodyPart = (totalClothingDirtiness * 0.1) / bodyPartCount -- 5% of total clothing dirtiness
+    local dirtinessPerBodyPart = (totalClothingDirtiness * 0.1) / bodyPartCount -- 10% of total clothing dirtiness
     print("dirtinessPerBodyPart: " .. dirtinessPerBodyPart)
 
     -- Apply the dirtiness to each body part
@@ -27,26 +27,7 @@ function KYCincreaseBodyDirtinessByClothingDirtiness(player)
         local currentDirtiness = visual:getDirt(bloodBodyPartType)
         visual:setDirt(bloodBodyPartType, math.min(currentDirtiness + dirtinessPerBodyPart, 1))
         print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getDirt(bloodBodyPartType) .. " of dirtiness")
-    end
-    
-    
-    
-    
-    
-    
-    local wornItems = player:getWornItems();
-    local dirtinessByClothes = 0;
-    for i = 0, wornItems:size() - 1 do
-        local item = wornItems:get(i):getItem();
-        if item:IsClothing() then
-            print("The Item " .. item:getName() .. " has " .. item:getDirtyness() .. " of dirtiness")
-            dirtinessByClothes = dirtinessByClothes + item:getDirtyness();
-        end
-        --[[ for j = 0, BloodBodyPartType.MAX:index()-1 do
-            local bloodBodyPartType = BloodBodyPartType.FromIndex(j)
-            item:getBloodlevelForPart(bloodBodyPartType)
-            print("The Item " .. item:getName() .. " has " .. item:getBloodlevelForPart(bloodBodyPartType) .. " of bloodLevel for " .. BloodBodyPartType.getDisplayName(bloodBodyPartType))
-        end ]]
+        player:resetModelNextFrame()
     end
 
     --[[ local visual = player:getHumanVisual()
