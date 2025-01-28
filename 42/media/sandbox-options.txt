@@ -30,3 +30,34 @@ option KeepYourselfClean.ClothingDirtinessPercentageToTransfer
 	page = KeepYourselfClean,
 	translation = KeepYourselfClean_ClothingDirtinessPercentageToTransfer,
 }
+
+option KeepYourselfClean.EnableBloodinessMechanic
+{
+	type = boolean,
+	default = true,
+
+	page = KeepYourselfClean,
+	translation = KeepYourselfClean_EnableBloodinessMechanic,
+}
+
+option KeepYourselfClean.MinimumClothingBloodinessRequired
+{
+	type = double,
+	min = 10,
+	max = 50,
+	default = 25,
+
+	page = KeepYourselfClean,
+	translation = KeepYourselfClean_MinimumClothingBloodinessRequired,
+}
+
+option KeepYourselfClean.ClothingBloodinessPercentageToTransfer
+{
+	type = double,
+	min = 5,
+	max = 30,
+	default = 10,
+
+	page = KeepYourselfClean,
+	translation = KeepYourselfClean_ClothingBloodinessPercentageToTransfer,
+}

@@ -1,7 +1,7 @@
 function KYChandleDirtAndBloodIncrease(player)
     --print("Logger: running KYChandleDirtAndBloodIncrease function");
     KYCincreaseBodyDirtinessByClothingDirtiness(player)
-    --KYCincreaseBodyBloodinessByClothingBloodiness(player)
+    KYCincreaseBodyBloodinessByClothingBloodiness(player)
     player:resetModelNextFrame()
 end
 
@@ -12,6 +12,11 @@ function KYCEveryOneMinuteMain()
 
         local dirtinessMechanic = SandboxVars.KeepYourselfClean.EnableDirtinessMechanic
         if dirtinessMechanic then
+            KYChandleDirtAndBloodIncrease(player)
+        end
+
+        local bloodinessMechanic = SandboxVars.KeepYourselfClean.EnableBloodinessMechanic
+        if bloodinessMechanic then
             KYChandleDirtAndBloodIncrease(player)
         end
     end

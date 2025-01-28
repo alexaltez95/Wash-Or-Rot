@@ -9,9 +9,9 @@ function KYCincreaseBodyDirtinessByClothingDirtiness(player)
 
     -- Dirtiness Sandbox
     local minimumClothingDirtinessRequired = SandboxVars.KeepYourselfClean.MinimumClothingDirtinessRequired
-    print("minimumClothingDirtinessRequired: " .. minimumClothingDirtinessRequired)
+    --print("minimumClothingDirtinessRequired: " .. minimumClothingDirtinessRequired)
     local percentage = SandboxVars.KeepYourselfClean.ClothingDirtinessPercentageToTransfer / 100
-    print("percentage: " .. percentage)
+    --print("percentage: " .. percentage)
 
     -- Calculate the total dirtiness from all worn clothing
     local totalClothingDirtiness = 0
@@ -20,10 +20,10 @@ function KYCincreaseBodyDirtinessByClothingDirtiness(player)
         local item = wornItems:get(i):getItem()
         if item:IsClothing() then
             local itemDirtiness = item:getDirtyness()
-            print("itemDirtiness: " .. itemDirtiness)
-            print("The Item " .. item:getName() .. " has " .. itemDirtiness .. " of dirtiness")
+            --print("itemDirtiness: " .. itemDirtiness)
+            --print("The Item " .. item:getName() .. " has " .. itemDirtiness .. " of dirtiness")
             if itemDirtiness > minimumClothingDirtinessRequired then
-                totalClothingDirtiness = totalClothingDirtiness + item:getDirtyness() / 100
+                totalClothingDirtiness = totalClothingDirtiness + itemDirtiness / 100
 
                 -- Decrease the dirtiness of the item by the percentage used for transfer
                 local percentageAux = 1 - percentage
@@ -36,13 +36,13 @@ function KYCincreaseBodyDirtinessByClothingDirtiness(player)
     end
 
     local dirtinessPerBodyPart = (totalClothingDirtiness * percentage) / bodyPartCount
-    print("dirtinessPerBodyPart: " .. dirtinessPerBodyPart)
+    --print("dirtinessPerBodyPart: " .. dirtinessPerBodyPart)
 
     -- Apply the dirtiness to each body part
     for i = 0, bodyPartCount - 1 do
         local bloodBodyPartType = BloodBodyPartType.FromIndex(i)
         local currentDirtiness = visual:getDirt(bloodBodyPartType)
         visual:setDirt(bloodBodyPartType, math.min(currentDirtiness + dirtinessPerBodyPart, 1))
-        print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getDirt(bloodBodyPartType) .. " of dirtiness")
+        --print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getDirt(bloodBodyPartType) .. " of dirtiness")
     end
 end
