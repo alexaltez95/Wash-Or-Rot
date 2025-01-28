@@ -1,11 +1,9 @@
-function WORincreaseBodyDirtinessByClothingDirtiness(player)
-    --print("Logger: running WORincreaseBodyDirtinessByClothingDirtiness function");
+function WORhandleOverallBodyDirtiness(player, bodyOverallBodyDirtiness)
     
-    -- Get the player's worn items
-    local wornItems = player:getWornItems()
-    -- Get the player's body parts
-    local visual = player:getHumanVisual()
-    local bodyPartCount = BloodBodyPartType.MAX:index()
+end
+
+function WORincreaseBodyDirtinessByClothingDirtiness(player, wornItems, visual, bodyPartCount)
+    --print("Logger: running WORincreaseBodyDirtinessByClothingDirtiness function");
 
     -- Dirtiness Sandbox
     local minimumClothingDirtinessRequired = SandboxVars.WashOrRot.MinimumClothingDirtinessRequired
@@ -37,12 +35,18 @@ function WORincreaseBodyDirtinessByClothingDirtiness(player)
 
     local dirtinessPerBodyPart = (totalClothingDirtiness * percentage) / bodyPartCount
     --print("dirtinessPerBodyPart: " .. dirtinessPerBodyPart)
+    local overallBodyDirtiness = 0
 
     -- Apply the dirtiness to each body part
     for i = 0, bodyPartCount - 1 do
         local bloodBodyPartType = BloodBodyPartType.FromIndex(i)
         local currentDirtiness = visual:getDirt(bloodBodyPartType)
-        visual:setDirt(bloodBodyPartType, math.min(currentDirtiness + dirtinessPerBodyPart, 1))
+        local newDirtiness = math.min(currentDirtiness + dirtinessPerBodyPart, 1)
+        visual:setDirt(bloodBodyPartType, newDirtiness)
         --print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getDirt(bloodBodyPartType) .. " of dirtiness")
+        overallBodyDirtiness = overallBodyDirtiness + newDirtiness
+        print("overallBodyDirtiness: " .. overallBodyDirtiness)
     end
+
+    return overallBodyDirtiness
 end

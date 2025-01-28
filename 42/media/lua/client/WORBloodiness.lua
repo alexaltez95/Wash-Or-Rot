@@ -1,11 +1,5 @@
-function WORincreaseBodyBloodinessByClothingBloodiness(player)
+function WORincreaseBodyBloodinessByClothingBloodiness(player, wornItems, visual, bodyPartCount)
     --print("Logger: running WORincreaseBodyBloodinessByClothingBloodiness function");
-    
-    -- Get the player's worn items
-    local wornItems = player:getWornItems()
-    -- Get the player's body parts
-    local visual = player:getHumanVisual()
-    local bodyPartCount = BloodBodyPartType.MAX:index()
 
     -- Dirtiness Sandbox
     local minimumClothingBloodinessRequired = SandboxVars.WashOrRot.MinimumClothingBloodinessRequired
