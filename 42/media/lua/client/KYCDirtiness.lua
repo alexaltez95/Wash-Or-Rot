@@ -1,5 +1,5 @@
-function KYCincreaseBodyDirtinessByClothingDirtiness(player)
-    --print("Logger: running KYCincreaseBodyDirtinessByClothingDirtiness function");
+function WORincreaseBodyDirtinessByClothingDirtiness(player)
+    --print("Logger: running WORincreaseBodyDirtinessByClothingDirtiness function");
     
     -- Get the player's worn items
     local wornItems = player:getWornItems()
@@ -8,9 +8,9 @@ function KYCincreaseBodyDirtinessByClothingDirtiness(player)
     local bodyPartCount = BloodBodyPartType.MAX:index()
 
     -- Dirtiness Sandbox
-    local minimumClothingDirtinessRequired = SandboxVars.KeepYourselfClean.MinimumClothingDirtinessRequired
+    local minimumClothingDirtinessRequired = SandboxVars.WashOrRot.MinimumClothingDirtinessRequired
     --print("minimumClothingDirtinessRequired: " .. minimumClothingDirtinessRequired)
-    local percentage = SandboxVars.KeepYourselfClean.ClothingDirtinessPercentageToTransfer / 100
+    local percentage = SandboxVars.WashOrRot.ClothingDirtinessPercentageToTransfer / 100
     --print("percentage: " .. percentage)
 
     -- Calculate the total dirtiness from all worn clothing

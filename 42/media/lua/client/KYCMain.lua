@@ -1,25 +1,25 @@
-function KYChandleDirtAndBloodIncrease(player)
-    --print("Logger: running KYChandleDirtAndBloodIncrease function");
-    KYCincreaseBodyDirtinessByClothingDirtiness(player)
-    KYCincreaseBodyBloodinessByClothingBloodiness(player)
+function WORhandleDirtAndBloodIncrease(player)
+    --print("Logger: running WORhandleDirtAndBloodIncrease function");
+    WORincreaseBodyDirtinessByClothingDirtiness(player)
+    WORincreaseBodyBloodinessByClothingBloodiness(player)
     player:resetModelNextFrame()
 end
 
-function KYCEveryOneMinuteMain()
+function WOREveryOneMinuteMain()
 
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex)
 
-        local dirtinessMechanic = SandboxVars.KeepYourselfClean.EnableDirtinessMechanic
+        local dirtinessMechanic = SandboxVars.WashOrRot.EnableDirtinessMechanic
         if dirtinessMechanic then
-            KYChandleDirtAndBloodIncrease(player)
+            WORhandleDirtAndBloodIncrease(player)
         end
 
-        local bloodinessMechanic = SandboxVars.KeepYourselfClean.EnableBloodinessMechanic
+        local bloodinessMechanic = SandboxVars.WashOrRot.EnableBloodinessMechanic
         if bloodinessMechanic then
-            KYChandleDirtAndBloodIncrease(player)
+            WORhandleDirtAndBloodIncrease(player)
         end
     end
 end
 
-Events.EveryOneMinute.Add(KYCEveryOneMinuteMain)
+Events.EveryOneMinute.Add(WOREveryOneMinuteMain)

@@ -1,63 +1,63 @@
 VERSION = 1,
 
-option KeepYourselfClean.EnableDirtinessMechanic
+option WashOrRot.EnableDirtinessMechanic
 {
 	type = boolean,
 	default = true,
 
-	page = KeepYourselfClean,
-	translation = KeepYourselfClean_EnableDirtinessMechanic,
+	page = WashOrRot,
+	translation = WashOrRot_EnableDirtinessMechanic,
 }
 
-option KeepYourselfClean.MinimumClothingDirtinessRequired
+option WashOrRot.MinimumClothingDirtinessRequired
 {
 	type = double,
 	min = 10,
 	max = 50,
 	default = 25,
 
-	page = KeepYourselfClean,
-	translation = KeepYourselfClean_MinimumClothingDirtinessRequired,
+	page = WashOrRot,
+	translation = WashOrRot_MinimumClothingDirtinessRequired,
 }
 
-option KeepYourselfClean.ClothingDirtinessPercentageToTransfer
+option WashOrRot.ClothingDirtinessPercentageToTransfer
 {
 	type = double,
 	min = 5,
 	max = 30,
 	default = 10,
 
-	page = KeepYourselfClean,
-	translation = KeepYourselfClean_ClothingDirtinessPercentageToTransfer,
+	page = WashOrRot,
+	translation = WashOrRot_ClothingDirtinessPercentageToTransfer,
 }
 
-option KeepYourselfClean.EnableBloodinessMechanic
+option WashOrRot.EnableBloodinessMechanic
 {
 	type = boolean,
 	default = true,
 
-	page = KeepYourselfClean,
-	translation = KeepYourselfClean_EnableBloodinessMechanic,
+	page = WashOrRot,
+	translation = WashOrRot_EnableBloodinessMechanic,
 }
 
-option KeepYourselfClean.MinimumClothingBloodinessRequired
+option WashOrRot.MinimumClothingBloodinessRequired
 {
 	type = double,
 	min = 10,
 	max = 50,
 	default = 25,
 
-	page = KeepYourselfClean,
-	translation = KeepYourselfClean_MinimumClothingBloodinessRequired,
+	page = WashOrRot,
+	translation = WashOrRot_MinimumClothingBloodinessRequired,
 }
 
-option KeepYourselfClean.ClothingBloodinessPercentageToTransfer
+option WashOrRot.ClothingBloodinessPercentageToTransfer
 {
 	type = double,
 	min = 5,
 	max = 30,
 	default = 10,
 
-	page = KeepYourselfClean,
-	translation = KeepYourselfClean_ClothingBloodinessPercentageToTransfer,
+	page = WashOrRot,
+	translation = WashOrRot_ClothingBloodinessPercentageToTransfer,
 }
