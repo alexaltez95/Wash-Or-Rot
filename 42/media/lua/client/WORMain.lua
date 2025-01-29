@@ -1,8 +1,11 @@
 function WORhandleDirtAndBloodIncrease(player)
     --print("Logger: running WORhandleDirtAndBloodIncrease function");
     
-    -- Dirtiness and Bloodiness Sandbox
+    -- Dirtiness Sandbox
     local dirtinessMechanic = SandboxVars.WashOrRot.EnableDirtinessMechanic
+    local dirtinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.DirtinessIncreaseDecreaseRateUntilEffects
+
+    -- Bloodiness Sandbox
     local bloodinessMechanic = SandboxVars.WashOrRot.EnableBloodinessMechanic
 
     -- Get the player's worn items
@@ -14,7 +17,7 @@ function WORhandleDirtAndBloodIncrease(player)
     if dirtinessMechanic then
         local overallBodyDirtiness = WORincreaseBodyDirtinessByClothingDirtiness(player, wornItems, visual, bodyPartCount)
         print("overallBodyDirtiness: " .. overallBodyDirtiness)
-        WORhandleOverallBodyDirtiness(player, overallBodyDirtiness)
+        WORhandleDirtinessTimeUntilEffects(player, overallBodyDirtiness, dirtinessIncreaseDecreaseRateUntilEffects)
     end
     
     if bloodinessMechanic then
