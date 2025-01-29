@@ -1,7 +1,7 @@
 function WORincreaseBodyBloodinessByClothingBloodiness(player, wornItems, visual, bodyPartCount)
     --print("Logger: running WORincreaseBodyBloodinessByClothingBloodiness function");
 
-    -- Dirtiness Sandbox
+    -- Bloodiness Sandbox
     local minimumClothingBloodinessRequired = SandboxVars.WashOrRot.MinimumClothingBloodinessRequired
     --print("minimumClothingBloodinessRequired: " .. minimumClothingBloodinessRequired)
     local percentage = SandboxVars.WashOrRot.ClothingBloodinessPercentageToTransfer / 100
@@ -31,12 +31,41 @@ function WORincreaseBodyBloodinessByClothingBloodiness(player, wornItems, visual
 
     local bloodinessPerBodyPart = (totalClothingBloodiness * percentage) / bodyPartCount
     --print("bloodinessPerBodyPart: " .. bloodinessPerBodyPart)
+    local overallBodyBloodiness = 0
 
     -- Apply the bloodiness to each body part
     for i = 0, bodyPartCount - 1 do
         local bloodBodyPartType = BloodBodyPartType.FromIndex(i)
-        local currentDirtiness = visual:getBlood(bloodBodyPartType)
-        visual:setBlood(bloodBodyPartType, math.min(currentDirtiness + bloodinessPerBodyPart, 1))
+        local currentBloodiness = visual:getBlood(bloodBodyPartType)
+        local newBloodiness = math.min(currentBloodiness + bloodinessPerBodyPart, 1)
+        visual:setBlood(bloodBodyPartType, newBloodiness)
         --print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getBlood(bloodBodyPartType) .. " of bloodiness")
+        overallBodyBloodiness = overallBodyBloodiness + newBloodiness
+        print("overallBodyBloodiness: " .. overallBodyBloodiness)
     end
+
+    return overallBodyBloodiness
+end
+
+function WORhandleBloodinessTimeUntilEffects(player, bodyOverallBodyBloodiness, bloodinessIncreaseDecreaseRateUntilEffects)
+    print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
+
+    -- Over 50% of body bloodiness will start to increase the counter for the effects
+    if bodyOverallBodyBloodiness > 9 then
+        player:getModData().WORbodyBloodiness = player:getModData().WORbodyBloodiness + (1 * bloodinessIncreaseDecreaseRateUntilEffects)
+    -- Over 75% of body bloodiness will start to increase slighly faster the counter for the effects
+    elseif bodyOverallBodyBloodiness > 13.5 then 
+        player:getModData().WORbodyBloodiness = player:getModData().WORbodyBloodiness + (1.5 * bloodinessIncreaseDecreaseRateUntilEffects)
+    else
+    -- Under 50% of body bloodiness will start to decrease the counter for the effects
+        player:getModData().WORbodyBloodiness = player:getModData().WORbodyBloodiness - (1 * bloodinessIncreaseDecreaseRateUntilEffects)
+    end
+    -- Keep the counter between 0 and 100
+    if player:getModData().WORbodyBloodiness > 100 then
+        player:getModData().WORbodyBloodiness = 100
+    elseif player:getModData().WORbodyBloodiness < 0 then
+        player:getModData().WORbodyBloodiness = 0
+    end
+
+    print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
 end

@@ -7,6 +7,7 @@ function WORhandleDirtAndBloodIncrease(player)
 
     -- Bloodiness Sandbox
     local bloodinessMechanic = SandboxVars.WashOrRot.EnableBloodinessMechanic
+    local bloodinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.BloodinessIncreaseDecreaseRateUntilEffects
 
     -- Get the player's worn items
     local wornItems = player:getWornItems()
@@ -21,7 +22,9 @@ function WORhandleDirtAndBloodIncrease(player)
     end
     
     if bloodinessMechanic then
-        WORincreaseBodyBloodinessByClothingBloodiness(player, wornItems, visual, bodyPartCount)
+        local overallBodyBloodiness = WORincreaseBodyBloodinessByClothingBloodiness(player, wornItems, visual, bodyPartCount)
+        print("overallBodyBloodiness: " .. overallBodyBloodiness)
+        WORhandleBloodinessTimeUntilEffects(player, overallBodyBloodiness, bloodinessIncreaseDecreaseRateUntilEffects)
     end
 
     player:resetModelNextFrame()
