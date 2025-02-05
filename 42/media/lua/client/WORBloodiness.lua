@@ -41,14 +41,14 @@ function WORincreaseBodyBloodinessByClothingBloodiness(player, wornItems, visual
         visual:setBlood(bloodBodyPartType, newBloodiness)
         --print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getBlood(bloodBodyPartType) .. " of bloodiness")
         overallBodyBloodiness = overallBodyBloodiness + newBloodiness
-        print("overallBodyBloodiness: " .. overallBodyBloodiness)
+        --print("overallBodyBloodiness: " .. overallBodyBloodiness)
     end
 
     return overallBodyBloodiness
 end
 
 function WORhandleBloodinessTimeUntilEffects(player, bodyOverallBodyBloodiness, bloodinessIncreaseDecreaseRateUntilEffects)
-    print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
+    --print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
 
     -- Over 50% of body bloodiness will start to increase the counter for the effects
     if bodyOverallBodyBloodiness > 9 then
@@ -67,5 +67,5 @@ function WORhandleBloodinessTimeUntilEffects(player, bodyOverallBodyBloodiness, 
         player:getModData().WORbodyBloodiness = 0
     end
 
-    print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
+    --print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
 end

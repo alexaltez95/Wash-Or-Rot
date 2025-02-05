@@ -41,14 +41,14 @@ function WORincreaseBodyDirtinessByClothingDirtiness(player, wornItems, visual, 
         visual:setDirt(bloodBodyPartType, newDirtiness)
         --print("The Body Part " .. BloodBodyPartType.getDisplayName(bloodBodyPartType) .. " has " .. visual:getDirt(bloodBodyPartType) .. " of dirtiness")
         overallBodyDirtiness = overallBodyDirtiness + newDirtiness
-        print("overallBodyDirtiness: " .. overallBodyDirtiness)
+        --print("overallBodyDirtiness: " .. overallBodyDirtiness)
     end
 
     return overallBodyDirtiness
 end
 
 function WORhandleDirtinessTimeUntilEffects(player, bodyOverallBodyDirtiness, dirtinessIncreaseDecreaseRateUntilEffects)
-    print("player:getModData().WORbodyDirtiness: " .. player:getModData().WORbodyDirtiness)
+    --print("player:getModData().WORbodyDirtiness: " .. player:getModData().WORbodyDirtiness)
 
     -- Over 50% of body dirtiness will start to increase the counter for the effects
     if bodyOverallBodyDirtiness > 9 then
@@ -67,5 +67,5 @@ function WORhandleDirtinessTimeUntilEffects(player, bodyOverallBodyDirtiness, di
         player:getModData().WORbodyDirtiness = 0
     end
 
-    print("player:getModData().WORbodyDirtiness: " .. player:getModData().WORbodyDirtiness)
+    --print("player:getModData().WORbodyDirtiness: " .. player:getModData().WORbodyDirtiness)
 end

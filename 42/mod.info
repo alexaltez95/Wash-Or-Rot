@@ -1,5 +1,6 @@
 id=WashOrRot
 name=Wash or Rot
+require=\MoodleFramework
 author=PepperCat
 versionMin=42.0.0
 poster=WashOrRot.png

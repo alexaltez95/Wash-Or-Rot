@@ -1,14 +1,14 @@
+-- Dirtiness Sandbox
+local dirtinessMechanic = SandboxVars.WashOrRot.EnableDirtinessMechanic
+local dirtinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.DirtinessIncreaseDecreaseRateUntilEffects
+
+-- Bloodiness Sandbox
+local bloodinessMechanic = SandboxVars.WashOrRot.EnableBloodinessMechanic
+local bloodinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.BloodinessIncreaseDecreaseRateUntilEffects
+
 function WORhandleDirtAndBloodIncrease(player)
     --print("Logger: running WORhandleDirtAndBloodIncrease function");
     
-    -- Dirtiness Sandbox
-    local dirtinessMechanic = SandboxVars.WashOrRot.EnableDirtinessMechanic
-    local dirtinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.DirtinessIncreaseDecreaseRateUntilEffects
-
-    -- Bloodiness Sandbox
-    local bloodinessMechanic = SandboxVars.WashOrRot.EnableBloodinessMechanic
-    local bloodinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.BloodinessIncreaseDecreaseRateUntilEffects
-
     -- Get the player's worn items
     local wornItems = player:getWornItems()
     -- Get the player's body parts
@@ -26,7 +26,7 @@ function WORhandleDirtAndBloodIncrease(player)
         print("overallBodyBloodiness: " .. overallBodyBloodiness)
         WORhandleBloodinessTimeUntilEffects(player, overallBodyBloodiness, bloodinessIncreaseDecreaseRateUntilEffects)
     end
-
+    
     player:resetModelNextFrame()
 end
 
@@ -36,7 +36,7 @@ function WOREveryOneMinuteMain()
         local player = getSpecificPlayer(playerIndex)
         
         WORhandleDirtAndBloodIncrease(player)
-        
+        WORgrimedMoodleUpdate(player)
     end
 end
 
