@@ -52,13 +52,13 @@ function WORhandleDirtinessTimeUntilEffects(player, bodyOverallBodyDirtiness, di
 
     -- Over 50% of body dirtiness will start to increase the counter for the effects
     if bodyOverallBodyDirtiness > 9 then
-        player:getModData().WORbodyDirtiness = player:getModData().WORbodyDirtiness + (1 * dirtinessIncreaseDecreaseRateUntilEffects)
+        player:getModData().WORbodyDirtiness = player:getModData().WORbodyDirtiness + (0.2 * dirtinessIncreaseDecreaseRateUntilEffects)
     -- Over 75% of body dirtiness will start to increase slighly faster the counter for the effects
     elseif bodyOverallBodyDirtiness > 13.5 then 
-        player:getModData().WORbodyDirtiness = player:getModData().WORbodyDirtiness + (1.5 * dirtinessIncreaseDecreaseRateUntilEffects)
+        player:getModData().WORbodyDirtiness = player:getModData().WORbodyDirtiness + (0.3 * dirtinessIncreaseDecreaseRateUntilEffects)
     else
     -- Under 50% of body dirtiness will start to decrease the counter for the effects
-        player:getModData().WORbodyDirtiness = player:getModData().WORbodyDirtiness - (1 * dirtinessIncreaseDecreaseRateUntilEffects)
+        player:getModData().WORbodyDirtiness = player:getModData().WORbodyDirtiness - (0.2 * dirtinessIncreaseDecreaseRateUntilEffects)
     end
     -- Keep the counter between 0 and 100
     if player:getModData().WORbodyDirtiness > 100 then
@@ -67,5 +67,5 @@ function WORhandleDirtinessTimeUntilEffects(player, bodyOverallBodyDirtiness, di
         player:getModData().WORbodyDirtiness = 0
     end
 
-    --print("player:getModData().WORbodyDirtiness: " .. player:getModData().WORbodyDirtiness)
+    print("player:getModData().WORbodyDirtiness: " .. player:getModData().WORbodyDirtiness)
 end

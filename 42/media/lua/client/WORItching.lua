@@ -1,6 +1,5 @@
-function WORitching(player, moodle)
-    local moodleLevel = moodle:getLevel()
-    print("moodle level: " .. moodle:getLevel())
+function WORitching(player, moodleLevel)
+    
     if moodleLevel == 1 then 
         if ZombRand(10) == 0 then 
             WORscratchEmote(player)
@@ -55,7 +54,7 @@ function WORscratchEmote(player)
 end
 
 function WORscratchPain(player, bodyPart, pain)
-    print("running WORscratchPain function")
+    --print("running WORscratchPain function")
     local bodyPartAux = BodyPartType.FromString(bodyPart)
     local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPartAux)
     local currentPain = playerBodyPart:getPain()

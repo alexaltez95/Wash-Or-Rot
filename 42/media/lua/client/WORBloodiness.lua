@@ -52,13 +52,13 @@ function WORhandleBloodinessTimeUntilEffects(player, bodyOverallBodyBloodiness, 
 
     -- Over 50% of body bloodiness will start to increase the counter for the effects
     if bodyOverallBodyBloodiness > 9 then
-        player:getModData().WORbodyBloodiness = player:getModData().WORbodyBloodiness + (1 * bloodinessIncreaseDecreaseRateUntilEffects)
+        player:getModData().WORbodyBloodiness = player:getModData().WORbodyBloodiness + (0.2 * bloodinessIncreaseDecreaseRateUntilEffects)
     -- Over 75% of body bloodiness will start to increase slighly faster the counter for the effects
     elseif bodyOverallBodyBloodiness > 13.5 then 
-        player:getModData().WORbodyBloodiness = player:getModData().WORbodyBloodiness + (1.5 * bloodinessIncreaseDecreaseRateUntilEffects)
+        player:getModData().WORbodyBloodiness = player:getModData().WORbodyBloodiness + (0.3 * bloodinessIncreaseDecreaseRateUntilEffects)
     else
     -- Under 50% of body bloodiness will start to decrease the counter for the effects
-        player:getModData().WORbodyBloodiness = player:getModData().WORbodyBloodiness - (1 * bloodinessIncreaseDecreaseRateUntilEffects)
+        player:getModData().WORbodyBloodiness = player:getModData().WORbodyBloodiness - (0.2 * bloodinessIncreaseDecreaseRateUntilEffects)
     end
     -- Keep the counter between 0 and 100
     if player:getModData().WORbodyBloodiness > 100 then
@@ -67,5 +67,5 @@ function WORhandleBloodinessTimeUntilEffects(player, bodyOverallBodyBloodiness, 
         player:getModData().WORbodyBloodiness = 0
     end
 
-    --print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
+    print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
 end

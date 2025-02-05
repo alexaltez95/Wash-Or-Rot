@@ -6,7 +6,7 @@ local dirtinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.Dirtines
 local bloodinessMechanic = SandboxVars.WashOrRot.EnableBloodinessMechanic
 local bloodinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.BloodinessIncreaseDecreaseRateUntilEffects
 
-function WORhandleDirtAndBloodIncrease(player)
+function WORdirtAndBloodMain(player)
     --print("Logger: running WORhandleDirtAndBloodIncrease function");
     
     -- Get the player's worn items
@@ -14,10 +14,6 @@ function WORhandleDirtAndBloodIncrease(player)
     -- Get the player's body parts
     local visual = player:getHumanVisual()
     local bodyPartCount = BloodBodyPartType.MAX:index()
-    -- Get the player's bodyDamage
-    local bodyDamage = player:getBodyDamage()
-    -- Get the player's stats
-    local stats = player:getStats()
 
     if dirtinessMechanic then
         local overallBodyDirtiness = WORincreaseBodyDirtinessByClothingDirtiness(player, wornItems, visual, bodyPartCount)
@@ -34,14 +30,52 @@ function WORhandleDirtAndBloodIncrease(player)
     player:resetModelNextFrame()
 end
 
+function WORdirtAndBloodEffects(player)
+
+    -- Get the player's bodyDamage
+    local bodyDamage = player:getBodyDamage()
+    -- Get the player's stats
+    local stats = player:getStats()
+    -- Get the player's Grimed Moodle
+    local moodle = MF.getMoodle("worgrimed", player:getPlayerNum())
+    local moodleLevel = moodle:getLevel()
+    --print("moodleLevel: " .. moodleLevel)
+
+    WORitching(player, moodleLevel)
+    WORsickness(player, moodleLevel, bodyDamage, stats)
+
+end
+
 function WOREveryOneMinuteMain()
 
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex)
         
-        WORhandleDirtAndBloodIncrease(player)
         WORgrimedMoodleUpdate(player)
+        WORdirtAndBloodEffects(player)
+        
     end
 end
 
+function WOREveryTenMinuteMain()
+
+    for playerIndex = 0, getNumActivePlayers()-1 do
+        local player = getSpecificPlayer(playerIndex)
+        
+        WORdirtAndBloodMain(player)
+        
+    end
+end
+
+--[[ function WOREveryHourMain()
+
+    for playerIndex = 0, getNumActivePlayers()-1 do
+        local player = getSpecificPlayer(playerIndex)
+        
+        
+    end
+end ]]
+
 Events.EveryOneMinute.Add(WOREveryOneMinuteMain)
+Events.EveryTenMinutes.Add(WOREveryTenMinuteMain)
+--Events.EveryHours.Add(WOREveryHourMain)

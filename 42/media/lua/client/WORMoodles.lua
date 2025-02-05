@@ -27,7 +27,6 @@ function WORgrimedMoodleUpdate(player)
             moodle:setValue(0.5);
             --print("No Moodle")
         end
-        WORitching(player, moodle)
     end
 end
 
