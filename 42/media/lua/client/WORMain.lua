@@ -14,6 +14,10 @@ function WORhandleDirtAndBloodIncrease(player)
     -- Get the player's body parts
     local visual = player:getHumanVisual()
     local bodyPartCount = BloodBodyPartType.MAX:index()
+    -- Get the player's bodyDamage
+    local bodyDamage = player:getBodyDamage()
+    -- Get the player's stats
+    local stats = player:getStats()
 
     if dirtinessMechanic then
         local overallBodyDirtiness = WORincreaseBodyDirtinessByClothingDirtiness(player, wornItems, visual, bodyPartCount)
