@@ -1,4 +1,4 @@
-function WORsickness(player, moodleLevel, bodyDamage, stats)
+function WORsickness(player, moodleLevel, bodyDamage)
 
     if moodleLevel == 3 then
         --WORincreaseFakeInfectionLevel(player, bodyDamage, ZombRand(5), ZombRand(5))

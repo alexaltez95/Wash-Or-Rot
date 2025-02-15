@@ -83,3 +83,21 @@ option WashOrRot.BloodinessIncreaseDecreaseRateUntilEffects
 	page = WashOrRot,
 	translation = WashOrRot_BloodinessIncreaseDecreaseRateUntilEffects,
 }
+
+option WashOrRot.EnableItchingMechanic
+{
+	type = boolean,
+	default = true,
+
+	page = WashOrRot,
+	translation = WashOrRot_EnableItchingMechanic,
+}
+
+option WashOrRot.EnableSicknessMechanic
+{
+	type = boolean,
+	default = true,
+
+	page = WashOrRot,
+	translation = WashOrRot_EnableSicknessMechanic,
+}

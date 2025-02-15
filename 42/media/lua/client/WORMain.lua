@@ -6,6 +6,12 @@ local dirtinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.Dirtines
 local bloodinessMechanic = SandboxVars.WashOrRot.EnableBloodinessMechanic
 local bloodinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.BloodinessIncreaseDecreaseRateUntilEffects
 
+-- Itching Sandbox 
+local itchingMechanic = SandboxVars.WashOrRot.EnableItchingMechanic
+
+-- Sickness Sandbox
+local sicknessMechanic = SandboxVars.WashOrRot.EnableSicknessMechanic
+
 function WORdirtAndBloodMain(player)
     --print("Logger: running WORhandleDirtAndBloodIncrease function");
     
@@ -34,15 +40,17 @@ function WORdirtAndBloodEffects(player)
 
     -- Get the player's bodyDamage
     local bodyDamage = player:getBodyDamage()
-    -- Get the player's stats
-    local stats = player:getStats()
     -- Get the player's Grimed Moodle
     local moodle = MF.getMoodle("worgrimed", player:getPlayerNum())
     local moodleLevel = moodle:getLevel()
     --print("moodleLevel: " .. moodleLevel)
 
-    WORitching(player, moodleLevel)
-    WORsickness(player, moodleLevel, bodyDamage, stats)
+    if itchingMechanic then
+        WORitching(player, moodleLevel)
+    end
+    if sicknessMechanic then
+        WORsickness(player, moodleLevel, bodyDamage)
+    end
 
 end
 
