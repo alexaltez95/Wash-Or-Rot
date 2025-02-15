@@ -18,7 +18,7 @@ Sandbox_ES = {
 	Sandbox_WashOrRot_MinimumClothingBloodinessRequired_tooltip = "La cantidad mínima de sangre que cada prenda necesita tener para transferir parte de ella al cuerpo del jugador (Solo funciona si la mecánica de sangre está habilitada).",
 	
 	Sandbox_WashOrRot_ClothingBloodinessPercentageToTransfer = "Porcentaje de sangre a transferir.",
-	Sandbox_WashOrRot_ClothingBloodinessPercentageToTransfer_tooltip = "Porcentaje de sangre que se transferirá al cuerpo del jugador desde cada prenda de ropa. (Solo funciona si la mecánica de sangre está habilitada).",
+	Sandbox_WashOrRot_ClothingBloodinessPercentageToTransfer_tooltip = "Porcentaje de sangre que se transferirá al cuerpo del jugador desde cada prenda de ropa (Solo funciona si la mecánica de sangre está habilitada).",
 	
 	Sandbox_WashOrRot_BloodinessIncreaseDecreaseRateUntilEffects = "Tasa de aumento/disminución de sangre hasta los efectos.",
 	Sandbox_WashOrRot_BloodinessIncreaseDecreaseRateUntilEffects_tooltip = "Un multiplicador que aumentará o disminuirá la tasa de tiempo hasta que aparezcan efectos. Por defecto, tomará alrededor de 3 días con más del 50% de sangre corporal para alcanzar el estado de Mugriento Nivel 1 (Solo funciona si la mecánica de sangre está habilitada).",
