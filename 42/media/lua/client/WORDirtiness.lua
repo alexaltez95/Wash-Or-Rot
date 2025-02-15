@@ -69,5 +69,5 @@ function WORhandleDirtinessTimeUntilEffects(player, bodyOverallBodyDirtiness, di
         player:getModData().WORbodyDirtiness = 0
     end
 
-    print("player:getModData().WORbodyDirtiness: " .. player:getModData().WORbodyDirtiness)
+    --print("player:getModData().WORbodyDirtiness: " .. player:getModData().WORbodyDirtiness)
 end

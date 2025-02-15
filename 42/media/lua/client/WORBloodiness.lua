@@ -69,5 +69,5 @@ function WORhandleBloodinessTimeUntilEffects(player, bodyOverallBodyBloodiness, 
         player:getModData().WORbodyBloodiness = 0
     end
 
-    print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
+    --print("player:getModData().WORbodyBloodiness: " .. player:getModData().WORbodyBloodiness)
 end

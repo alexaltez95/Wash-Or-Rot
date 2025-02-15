@@ -22,9 +22,8 @@ end
 function WORscratchEmote(player)
     local itchingBodyParts = {"Neck", "ForeArm_L", "UpperArm_L", "Hand_L", "ForeArm_R", "UpperArm_R", "Hand_R", "UpperLeg_L", "LowerLeg_L", "UpperLeg_R", "LowerLeg_R"}
     local randNumber = ZombRand(1, #itchingBodyParts + 1)
-    print("randNumber: " .. randNumber)
 	local randomBodyPart = itchingBodyParts[randNumber]
-    print("randomBodyPart: " .. randomBodyPart)
+    --print("randomBodyPart: " .. randomBodyPart)
     if randomBodyPart == "ForeArm_L" or randomBodyPart == "UpperArm_L" then
         player:playEmote("woritchingleftarm")
         WORscratchPain(player, "ForeArm_L", ZombRand(10))
@@ -55,8 +54,8 @@ end
 
 function WORscratchPain(player, bodyPart, pain)
     --print("running WORscratchPain function")
-    local bodyPartAux = BodyPartType.FromString(bodyPart)
-    local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPartAux)
+    local bodyDamage = player:getBodyDamage()
+    local playerBodyPart = WORgetPlayerBodyPartFromString(bodyDamage, bodyPart)
     local currentPain = playerBodyPart:getPain()
     playerBodyPart:setAdditionalPain(currentPain + pain)
     if playerBodyPart:getPain() > 100 then

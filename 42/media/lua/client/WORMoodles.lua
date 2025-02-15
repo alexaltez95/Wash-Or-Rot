@@ -29,27 +29,3 @@ function WORgrimedMoodleUpdate(player)
         end
     end
 end
-
---[[ -- BLOODINESS MOODLE
-function WORbloodinessMoodleUpdate(player)
-    --print("Player bloodiness: " .. player:getModData().WORbodyBloodiness)
-    local moodle = MF.getMoodle("worbloodiness", player:getPlayerNum())
-    if moodle ~= nil then
-        if player:getModData().WORbodyBloodiness > 50 and player:getModData().WORbodyBloodiness <= 60 then
-            moodle:setValue(0.4);
-            --print("Moodle 1")
-        elseif player:getModData().WORbodyBloodiness > 60 and player:getModData().WORbodyBloodiness <= 75 then
-            moodle:setValue(0.3);
-            --print("Moodle 2")
-        elseif player:getModData().WORbodyBloodiness > 75 and player:getModData().WORbodyBloodiness <= 90 then
-            moodle:setValue(0.2);
-            --print("Moodle 3")
-        elseif player:getModData().WORbodyBloodiness > 90 and player:getModData().WORbodyBloodiness <= 100 then
-            moodle:setValue(0.1);
-            --print("Moodle 4")
-        else
-            moodle:setValue(0.5);
-            --print("No Moodle")
-        end
-    end
-end ]]
