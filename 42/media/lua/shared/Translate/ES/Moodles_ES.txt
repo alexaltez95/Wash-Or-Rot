@@ -1,0 +1,11 @@
+Moodles_ES = {
+	
+	Moodles_worgrimed_Bad_lvl1 = "Mugriento",
+    Moodles_worgrimed_Bad_desc_lvl1 = "Un poco de picazón por todo el cuerpo.",
+	Moodles_worgrimed_Bad_lvl2 = "Mugriento",
+    Moodles_worgrimed_Bad_desc_lvl2 = "Picazón frecuente por todo el cuerpo.",
+    Moodles_worgrimed_Bad_lvl3 = "Mugriento",
+    Moodles_worgrimed_Bad_desc_lvl3 = "Picazón muy frecuente por todo el cuerpo. Riesgo de enfermedad.",
+    Moodles_worgrimed_Bad_lvl4 = "Mugriento",
+    Moodles_worgrimed_Bad_desc_lvl4 = "Picazón extremadamente frecuente por todo el cuerpo. Alto riesgo de enfermedad.",
+}

@@ -23,13 +23,13 @@ function WORdirtAndBloodMain(player)
 
     if dirtinessMechanic then
         local overallBodyDirtiness = WORincreaseBodyDirtinessByClothingDirtiness(player, wornItems, visual, bodyPartCount)
-        print("overallBodyDirtiness: " .. overallBodyDirtiness)
+        --print("overallBodyDirtiness: " .. overallBodyDirtiness)
         WORhandleDirtinessTimeUntilEffects(player, overallBodyDirtiness, dirtinessIncreaseDecreaseRateUntilEffects)
     end
     
     if bloodinessMechanic then
         local overallBodyBloodiness = WORincreaseBodyBloodinessByClothingBloodiness(player, wornItems, visual, bodyPartCount)
-        print("overallBodyBloodiness: " .. overallBodyBloodiness)
+        --print("overallBodyBloodiness: " .. overallBodyBloodiness)
         WORhandleBloodinessTimeUntilEffects(player, overallBodyBloodiness, bloodinessIncreaseDecreaseRateUntilEffects)
     end
     
