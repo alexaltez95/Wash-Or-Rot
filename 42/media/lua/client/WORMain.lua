@@ -1,19 +1,15 @@
--- Dirtiness Sandbox
-local dirtinessMechanic = SandboxVars.WashOrRot.EnableDirtinessMechanic
-local dirtinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.DirtinessIncreaseDecreaseRateUntilEffects
-
--- Bloodiness Sandbox
-local bloodinessMechanic = SandboxVars.WashOrRot.EnableBloodinessMechanic
-local bloodinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.BloodinessIncreaseDecreaseRateUntilEffects
-
--- Itching Sandbox 
-local itchingMechanic = SandboxVars.WashOrRot.EnableItchingMechanic
-
--- Sickness Sandbox
-local sicknessMechanic = SandboxVars.WashOrRot.EnableSicknessMechanic
-
 function WORdirtAndBloodMain(player)
-    --print("Logger: running WORhandleDirtAndBloodIncrease function");
+    --print("Logger: running WORdirtAndBloodMain function")
+
+    -- Dirtiness Sandbox
+    local dirtinessMechanic = SandboxVars.WashOrRot.EnableDirtinessMechanic
+    --print("dirtinessMechanic: " .. tostring(dirtinessMechanic))
+    local dirtinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.DirtinessIncreaseDecreaseRateUntilEffects
+
+    -- Bloodiness Sandbox
+    local bloodinessMechanic = SandboxVars.WashOrRot.EnableBloodinessMechanic
+    --print("bloodinessMechanic: " .. tostring(bloodinessMechanic))
+    local bloodinessIncreaseDecreaseRateUntilEffects = SandboxVars.WashOrRot.BloodinessIncreaseDecreaseRateUntilEffects
     
     -- Get the player's worn items
     local wornItems = player:getWornItems()
@@ -22,12 +18,14 @@ function WORdirtAndBloodMain(player)
     local bodyPartCount = BloodBodyPartType.MAX:index()
 
     if dirtinessMechanic then
+        --print("Logger: dirtinessMechanic is true")
         local overallBodyDirtiness = WORincreaseBodyDirtinessByClothingDirtiness(player, wornItems, visual, bodyPartCount)
         --print("overallBodyDirtiness: " .. overallBodyDirtiness)
         WORhandleDirtinessTimeUntilEffects(player, overallBodyDirtiness, dirtinessIncreaseDecreaseRateUntilEffects)
     end
     
     if bloodinessMechanic then
+        --print("Logger: bloodinessMechanic is true")
         local overallBodyBloodiness = WORincreaseBodyBloodinessByClothingBloodiness(player, wornItems, visual, bodyPartCount)
         --print("overallBodyBloodiness: " .. overallBodyBloodiness)
         WORhandleBloodinessTimeUntilEffects(player, overallBodyBloodiness, bloodinessIncreaseDecreaseRateUntilEffects)
@@ -37,6 +35,15 @@ function WORdirtAndBloodMain(player)
 end
 
 function WORdirtAndBloodEffects(player)
+    --print("Logger: running WORdirtAndBloodEffects function")
+
+    -- Itching Sandbox 
+    local itchingMechanic = SandboxVars.WashOrRot.EnableItchingMechanic
+    --print("itchingMechanic: " .. tostring(itchingMechanic))
+
+    -- Sickness Sandbox
+    local sicknessMechanic = SandboxVars.WashOrRot.EnableSicknessMechanic
+    --print("sicknessMechanic: " .. tostring(sicknessMechanic))
 
     -- Get the player's bodyDamage
     local bodyDamage = player:getBodyDamage()
@@ -45,10 +52,12 @@ function WORdirtAndBloodEffects(player)
     local moodleLevel = moodle:getLevel()
     --print("moodleLevel: " .. moodleLevel)
 
-    if itchingMechanic then
+    if itchingMechanic == true then
+        --print("Logger: itchingMechanic is true")
         WORitching(player, moodleLevel)
     end
-    if sicknessMechanic then
+    if sicknessMechanic == true then
+        --print("Logger: sicknessMechanic is true")
         WORsickness(player, moodleLevel, bodyDamage)
     end
 
