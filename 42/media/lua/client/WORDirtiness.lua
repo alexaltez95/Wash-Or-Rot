@@ -13,7 +13,7 @@ function WORincreaseBodyDirtinessByClothingDirtiness(player, wornItems, visual, 
     for i = 0, wornItems:size() - 1 do
         local item = wornItems:get(i):getItem()
         if item:IsClothing() then
-            local itemDirtiness = item:getDirtyness()
+            local itemDirtiness = item:getDirtiness()
             --print("itemDirtiness: " .. itemDirtiness)
             --print("The Item " .. item:getName() .. " has " .. itemDirtiness .. " of dirtiness")
             if itemDirtiness > minimumClothingDirtinessRequired then
@@ -21,9 +21,9 @@ function WORincreaseBodyDirtinessByClothingDirtiness(player, wornItems, visual, 
 
                 -- Decrease the dirtiness of the item by the percentage used for transfer
                 local percentageAux = 1 - percentage
-                item:setDirtyness(itemDirtiness * percentageAux)
-                if item:getDirtyness() < minimumClothingDirtinessRequired then
-                    item:setDirtyness(minimumClothingDirtinessRequired)
+                item:setDirtiness(itemDirtiness * percentageAux)
+                if item:getDirtiness() < minimumClothingDirtinessRequired then
+                    item:setDirtiness(minimumClothingDirtinessRequired)
                 end
             end
         end

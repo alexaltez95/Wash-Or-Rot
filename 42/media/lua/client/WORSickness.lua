@@ -1,28 +1,19 @@
-function WORsickness(player, moodleLevel, bodyDamage)
+function WORsickness(player, moodleLevel, stats)
 
     if moodleLevel == 3 then
-        --WORincreaseFakeInfectionLevel(player, bodyDamage, ZombRand(5), ZombRand(5))
-        WORincreaseFakeInfectionLevel(player, bodyDamage, moodleLevel, ZombRand(30), ZombRand(5))
+        --WORincreaseFakeInfectionLevel(player, stats, ZombRand(5), ZombRand(5))
+        WORincreaseSickness(player, stats, ZombRand(30), ZombRand(5))
     elseif moodleLevel == 4 then
-        --WORincreaseFakeInfectionLevel(player, bodyDamage, ZombRand(3), ZombRand(7))
-        WORincreaseFakeInfectionLevel(player, bodyDamage, moodleLevel, ZombRand(20), ZombRand(7))
+        --WORincreaseFakeInfectionLevel(player, stats, ZombRand(3), ZombRand(7))
+        WORincreaseSickness(player, stats, ZombRand(20), ZombRand(7))
     else
-        WORdecreaseFakeInfectionLevel(player, bodyDamage, moodleLevel, ZombRand(3), ZombRand(3))
-    end
-
-    -- Only runs if the fakeInfectionLevel is above 90 (Sickness Moodle Lv4)
-    -- This will cause the player to lose health in random body parts.
-    local fakeInfectionLevel = bodyDamage:getFakeInfectionLevel()
-    if fakeInfectionLevel > 90 then
-        WORsicknessMoodleEffect(bodyDamage, ZombRand(3), 3)
+        WORdecreaseSickness(player, stats, moodleLevel, ZombRand(3), ZombRand(3))
     end
 end
 
-function WORincreaseFakeInfectionLevel(player, bodyDamage, moodleLevel, chance, fakeInfectionLevelIncrease)
+function WORincreaseSickness(player, stats, chance, sicknessIncrease)
     --print("chance: " .. chance)
-    --print("fakeInfectionLevelIncrease: " .. fakeInfectionLevelIncrease)
-
-    local currentFakeInfectionLevel = bodyDamage:getFakeInfectionLevel()
+    --print("sicknessIncrease: " .. sicknessIncrease)
 
     if chance == 0 then
         if ZombRand(2) == 0 then
@@ -33,120 +24,70 @@ function WORincreaseFakeInfectionLevel(player, bodyDamage, moodleLevel, chance, 
 
         --print("fakeInfectionLevelIncrease: " .. fakeInfectionLevelIncrease)
 
-        if player:HasTrait("SlowHealer") then
-            fakeInfectionLevelIncrease = fakeInfectionLevelIncrease * 1.1;
+        if player:hasTrait(CharacterTrait.SLOW_HEALER) then
+            sicknessIncrease = sicknessIncrease * 1.1;
             --print("player has trait SlowHealer")
-            --print("fakeInfectionLevelIncrease: " .. fakeInfectionLevelIncrease)
-        elseif player:HasTrait("FastHealer") then
-            fakeInfectionLevelIncrease = fakeInfectionLevelIncrease * 0.9;
+            --print("sicknessIncrease: " .. sicknessIncrease)
+        elseif player:hasTrait(CharacterTrait.FAST_HEALER) then
+            sicknessIncrease = sicknessIncrease * 0.9;
             --print("player has trait FastHealer")
-            --print("fakeInfectionLevelIncrease: " .. fakeInfectionLevelIncrease)
+            --print("sicknessIncrease: " .. sicknessIncrease)
         end
-        if player:HasTrait("WeakStomach") then
-            fakeInfectionLevelIncrease = fakeInfectionLevelIncrease * 1.2;
+        if player:hasTrait(CharacterTrait.WEAK_STOMACH) then
+            sicknessIncrease = sicknessIncrease * 1.2;
             --print("player has trait WeakStomach")
-            --print("fakeInfectionLevelIncrease: " .. fakeInfectionLevelIncrease)
-        elseif player:HasTrait("IronGut") then
-            fakeInfectionLevelIncrease = fakeInfectionLevelIncrease * 0.8;
+            --print("sicknessIncrease: " .. sicknessIncrease)
+        elseif player:hasTrait(CharacterTrait.IRON_GUT) then
+            sicknessIncrease = sicknessIncrease * 0.8;
             --print("player has trait IronGut")
-            --print("fakeInfectionLevelIncrease: " .. fakeInfectionLevelIncrease)
+            --print("sicknessIncrease: " .. sicknessIncrease)
         end
-        if player:HasTrait("ProneToIllness") then
-            fakeInfectionLevelIncrease = fakeInfectionLevelIncrease * 1.3;
+        if player:hasTrait(CharacterTrait.PRONE_TO_ILLNESS) then
+            sicknessIncrease = sicknessIncrease * 1.3;
             --print("player has trait ProneToIllness")
-            --print("fakeInfectionLevelIncrease: " .. fakeInfectionLevelIncrease)
-        elseif player:HasTrait("Resilient") then
-            fakeInfectionLevelIncrease = fakeInfectionLevelIncrease * 0.7;
+            --print("sicknessIncrease: " .. sicknessIncrease)
+        elseif player:hasTrait(CharacterTrait.RESILIENT) then
+            sicknessIncrease = sicknessIncrease * 0.7;
             --print("player has trait Resilient")
-            --print("fakeInfectionLevelIncrease: " .. fakeInfectionLevelIncrease)
+            --print("sicknessIncrease: " .. sicknessIncrease)
         end
 
-        bodyDamage:setFakeInfectionLevel(currentFakeInfectionLevel + fakeInfectionLevelIncrease)
-
-        if bodyDamage:getFakeInfectionLevel() > 100 then
-            bodyDamage:setFakeInfectionLevel(100)
-            bodyDamage:setIsFakeInfected(false)
-            bodyDamage:setReduceFakeInfection(true)
-        end
-    end
-
-    if bodyDamage:IsFakeInfected() == false and ZombRand(180 / moodleLevel) == 0 then
-        --print("Changed to infected true")
-        bodyDamage:setIsFakeInfected(true)
-        bodyDamage:setReduceFakeInfection(false)
+        stats:add(CharacterStat.FOOD_SICKNESS, sicknessIncrease)
     end
 end
 
-function WORdecreaseFakeInfectionLevel(player, bodyDamage, moodleLevel, chance, fakeInfectionLevelDecrease)
-    --print("fakeInfectionLevelDecrease: " .. fakeInfectionLevelDecrease)
-
-    local currentFakeInfectionLevel = bodyDamage:getFakeInfectionLevel()
+function WORdecreaseSickness(player, stats, chance, sicknessDecrease)
+    --print("sicknessDecrease: " .. sicknessDecrease)
 
     if chance == 0 then 
-        if player:HasTrait("SlowHealer") then
-            fakeInfectionLevelDecrease = fakeInfectionLevelDecrease * 0.9;
+        if player:hasTrait(CharacterTrait.SLOW_HEALER) then
+            sicknessDecrease = sicknessDecrease * 0.9;
             --print("player has trait SlowHealer")
-            --print("fakeInfectionLevelDecrease: " .. fakeInfectionLevelDecrease)
-        elseif player:HasTrait("FastHealer") then
-            fakeInfectionLevelDecrease = fakeInfectionLevelDecrease * 1.1;
+            --print("sicknessDecrease: " .. sicknessDecrease)
+        elseif player:hasTrait(CharacterTrait.FAST_HEALER) then
+            sicknessDecrease = sicknessDecrease * 1.1;
             --print("player has trait FastHealer")
-            --print("fakeInfectionLevelDecrease: " .. fakeInfectionLevelDecrease)
+            --print("sicknessDecrease: " .. sicknessDecrease)
         end
-        if player:HasTrait("WeakStomach") then
-            fakeInfectionLevelDecrease = fakeInfectionLevelDecrease * 0.8;
+        if player:hasTrait(CharacterTrait.WEAK_STOMACH) then
+            sicknessDecrease = sicknessDecrease * 0.8;
             --print("player has trait WeakStomach")
-            --print("fakeInfectionLevelDecrease: " .. fakeInfectionLevelDecrease)
-        elseif player:HasTrait("IronGut") then
-            fakeInfectionLevelDecrease = fakeInfectionLevelDecrease * 1.2;
+            --print("sicknessDecrease: " .. sicknessDecrease)
+        elseif player:hasTrait(CharacterTrait.IRON_GUT) then
+            sicknessDecrease = sicknessDecrease * 1.2;
             --print("player has trait IronGut")
-            --print("fakeInfectionLevelDecrease: " .. fakeInfectionLevelDecrease)
+            --print("sicknessDecrease: " .. sicknessDecrease)
         end
-        if player:HasTrait("ProneToIllness") then
-            fakeInfectionLevelDecrease = fakeInfectionLevelDecrease * 0.7;
+        if player:hasTrait(CharacterTrait.PRONE_TO_ILLNESS) then
+            sicknessDecrease = sicknessDecrease * 0.7;
             --print("player has trait ProneToIllness")
-            --print("fakeInfectionLevelDecrease: " .. fakeInfectionLevelDecrease)
-        elseif player:HasTrait("Resilient") then
-            fakeInfectionLevelDecrease = fakeInfectionLevelDecrease * 1.3;
+            --print("sicknessDecrease: " .. sicknessDecrease)
+        elseif player:hasTrait(CharacterTrait.RESILIENT) then
+            sicknessDecrease = sicknessDecrease * 1.3;
             --print("player has trait Resilient")
-            --print("fakeInfectionLevelDecrease: " .. fakeInfectionLevelDecrease)
+            --print("sicknessDecrease: " .. sicknessDecrease)
         end
 
-        bodyDamage:setFakeInfectionLevel(currentFakeInfectionLevel - fakeInfectionLevelDecrease)
-        if bodyDamage:getFakeInfectionLevel() < 0 then
-            bodyDamage:setFakeInfectionLevel(0)
-        end
-
-    end
-
-    if bodyDamage:IsFakeInfected() == true then
-        if moodleLevel == 0 then
-            --print("Changed to infected false")
-            bodyDamage:setIsFakeInfected(false)
-            bodyDamage:setReduceFakeInfection(true)
-        else
-            if ZombRand(120 / moodleLevel) == 0 then
-                --print("Changed to infected false")
-                bodyDamage:setIsFakeInfected(false)
-                bodyDamage:setReduceFakeInfection(true)
-            end
-        end
-        
-    end
-end
-
-function WORsicknessMoodleEffect(bodyDamage, chance, damage)
-    --print("running WORsicknessMoodleEffect function")
-    --print("chance: " .. chance)
-    --print("health: " .. health)
-    if chance == 0 then
-        local allBodyPart = {"Head", "Neck", "Hand_L", "Hand_R", "ForeArm_L", "ForeArm_R", "UpperArm_L", "UpperArm_R", "Torso_Lower", "Torso_Upper", "Groin", "UpperLeg_L", "UpperLeg_R", "LowerLeg_L", "LowerLeg_R", "Foot_L", "Foot_R"};
-	    local randNumber = ZombRand(1, #allBodyPart + 1)
-	    local bodyPart = allBodyPart[randNumber]
-        local playerBodyPart = WORgetPlayerBodyPartFromString(bodyDamage, bodyPart)
-        local currentHealth = playerBodyPart:getHealth()
-        playerBodyPart:SetHealth(currentHealth - damage)
-        if playerBodyPart:getHealth() < 0 then
-            playerBodyPart:SetHealth(0)
-        end
+        stats:remove(CharacterStat.FOOD_SICKNESS, sicknessDecrease)
     end
 end
