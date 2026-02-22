@@ -45,8 +45,8 @@ function WORdirtAndBloodEffects(player)
     local sicknessMechanic = SandboxVars.WashOrRot.EnableSicknessMechanic
     --print("sicknessMechanic: " .. tostring(sicknessMechanic))
 
-    -- Get the player's bodyDamage
-    local bodyDamage = player:getBodyDamage()
+    -- Get the player's stats
+    local stats = player:getStats()
     -- Get the player's Grimed Moodle
     local moodle = MF.getMoodle("worgrimed", player:getPlayerNum())
     local moodleLevel = moodle:getLevel()
@@ -58,7 +58,7 @@ function WORdirtAndBloodEffects(player)
     end
     if sicknessMechanic == true then
         --print("Logger: sicknessMechanic is true")
-        WORsickness(player, moodleLevel, bodyDamage)
+        WORsickness(player, moodleLevel, stats)
     end
 
 end
